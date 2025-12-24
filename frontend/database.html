@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Database Management - Smart Warehouse</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="title-container">
+                <h1 class="main-title">
+                    <span class="title-cyan">Database</span>
+                    <span class="title-purple">Management</span>
+                </h1>
+                <p class="subtitle">Add, Edit, and Remove Warehouse Data</p>
+            </div>
+            <a href="index.html" class="nav-btn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20">
+                    <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                    <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                </svg>
+                Back to Dashboard
+            </a>
+        </header>
+
+        <!-- Main Content -->
+        <main class="db-dashboard">
+            <!-- Stats Row -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-value" id="totalRobotsCount">0</div>
+                    <div class="stat-label">Total Robots</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="totalTasksCount">0</div>
+                    <div class="stat-label">Total Tasks</div>
+                </div>
+                <div class="stat-card action-card">
+                    <button id="refreshDbBtn" class="btn-secondary">Refresh Data</button>
+                    <button id="resetDbBtn" class="btn-danger">Reset All Data</button>
+                </div>
+            </div>
+
+            <!-- Forms -->
+            <div class="forms-container">
+                <!-- Add Robot Form -->
+                <div class="control-panel">
+                    <h3>Add New Robot</h3>
+                    <form id="robotForm" class="db-form">
+                        <div class="form-row">
+                            <input type="text" id="robotId" placeholder="ID (e.g. R1)" required>
+                            <input type="number" id="robotBattery" placeholder="Battery %" min="0" max="100"
+                                value="100">
+                        </div>
+                        <div class="form-row">
+                            <input type="number" id="robotX" placeholder="X (1-10)" min="1" max="10" required>
+                            <input type="number" id="robotY" placeholder="Y (1-10)" min="1" max="10" required>
+                        </div>
+                        <input type="number" id="robotLoad" placeholder="Max Load (kg)" min="1" value="50">
+                        <button type="submit" class="btn-primary">Add Robot</button>
+                    </form>
+                </div>
+
+                <!-- Add Task Form -->
+                <div class="control-panel">
+                    <h3>Add New Task</h3>
+                    <form id="taskForm" class="db-form">
+                        <div class="form-row">
+                            <input type="text" id="taskId" placeholder="ID (e.g. T1)" required>
+                            <select id="taskPriority">
+                                <option value="low">Low Priority</option>
+                                <option value="medium" selected>Medium Priority</option>
+                                <option value="high">High Priority</option>
+                            </select>
+                        </div>
+                        <div class="form-row">
+                            <input type="number" id="taskX" placeholder="X (1-10)" min="1" max="10" required>
+                            <input type="number" id="taskY" placeholder="Y (1-10)" min="1" max="10" required>
+                        </div>
+                        <input type="number" id="taskWeight" placeholder="Weight (kg)" min="1" value="10">
+                        <button type="submit" class="btn-primary">Add Task</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Data Tables -->
+            <div class="data-tables-section">
+                <div class="table-container">
+                    <h3>Registered Robots</h3>
+                    <table class="data-table" id="robotsTable">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Position</th>
+                                <th>Battery</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Populated by JS -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="table-container">
+                    <h3>Pending Tasks</h3>
+                    <table class="data-table" id="tasksTable">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Position</th>
+                                <th>Priority</th>
+                                <th>Weight</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Populated by JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="database.js"></script>
+</body>
+
+</html>

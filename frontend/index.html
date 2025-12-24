@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Smart Warehouse</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="title-container">
+                <h1 class="main-title">
+                    <span class="title-cyan">Smart Warehouse AI</span>
+                    <span class="title-purple">System</span>
+                </h1>
+                <p class="subtitle">Multi-Agent Task Optimization Platform</p>
+
+                <!-- Restored Feature Badges -->
+                <div class="features">
+                    <div class="feature-badge">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16"
+                            height="16">
+                            <rect x="3" y="3" width="18" height="18" rx="2" />
+                            <rect x="7" y="7" width="10" height="10" rx="1" />
+                            <path d="M7 7l10 10M17 7l-10 10" />
+                        </svg>
+                        <span>Constraint Satisfaction</span>
+                    </div>
+                    <div class="feature-badge">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16"
+                            height="16">
+                            <circle cx="12" cy="12" r="10" />
+                            <path d="M8 12l2 2 4-4" />
+                        </svg>
+                        <span>Genetic Algorithm</span>
+                    </div>
+                    <div class="feature-badge">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16"
+                            height="16">
+                            <path
+                                d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+                        </svg>
+                        <span>Prolog Expert System</span>
+                    </div>
+                </div>
+            </div>
+
+            <a href="database.html" class="nav-btn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                    <polyline points="7 10 12 15 17 10"></polyline>
+                    <line x1="12" y1="15" x2="12" y2="3"></line>
+                </svg>
+                Manage Database
+            </a>
+        </header>
+
+        <!-- Test Scenarios Section (Restored) -->
+        <div class="scenarios-section">
+            <h2 class="section-title">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="24" height="24">
+                    <rect x="3" y="3" width="7" height="7"></rect>
+                    <rect x="14" y="3" width="7" height="7"></rect>
+                    <rect x="14" y="14" width="7" height="7"></rect>
+                    <rect x="3" y="14" width="7" height="7"></rect>
+                </svg>
+                Test Scenarios
+            </h2>
+            <div class="scenarios-grid">
+                <!-- Balanced Load -->
+                <div class="scenario-card" onclick="loadScenario('balanced')">
+                    <div class="card-icon icon-cyan">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="24"
+                            height="24">
+                            <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
+                            <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
+                        </svg>
+                    </div>
+                    <h3>Balanced Optimization</h3>
+                    <p>Standard weighing of priority vs distance</p>
+                </div>
+
+                <!-- Low Battery -->
+                <div class="scenario-card" onclick="loadScenario('battery')">
+                    <div class="card-icon icon-purple">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="24"
+                            height="24">
+                            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+                        </svg>
+                    </div>
+                    <h3>Battery Efficiency Mode</h3>
+                    <p>Prioritize shorter paths to save energy</p>
+                </div>
+
+                <!-- Urgent Rush -->
+                <div class="scenario-card" onclick="loadScenario('urgent')">
+                    <div class="card-icon icon-red">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="24"
+                            height="24">
+                            <path
+                                d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z">
+                            </path>
+                            <line x1="12" y1="9" x2="12" y2="13"></line>
+                            <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                        </svg>
+                    </div>
+                    <h3>High Priority Mode</h3>
+                    <p>Strictly prioritize urgent tasks (Current DB)</p>
+                </div>
+
+                <!-- Load All Data (New) -->
+                <div class="scenario-card" onclick="reloadFromDB()">
+                    <div class="card-icon icon-blue">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="24"
+                            height="24">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                            <polyline points="7 10 12 15 17 10"></polyline>
+                            <line x1="12" y1="15" x2="12" y2="3"></line>
+                        </svg>
+                    </div>
+                    <h3>Load All Data from Database</h3>
+                    <p>Load all robots and tasks currently in the database</p>
+                </div>
+            </div>
+
+            <!-- Optimization Control -->
+            <div class="scenarios-grid" style="grid-template-columns: 1fr; margin-top: 1rem;">
+                <div class="scenario-card" onclick="reloadFromDB()"
+                    style="background: linear-gradient(135deg, rgba(16, 185, 129, 0.1), rgba(52, 211, 153, 0.1)); border-color: rgba(16, 185, 129, 0.3);">
+                    <div class="card-icon" style="color: var(--green);">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="24"
+                            height="24">
+                            <path d="M23 4v6h-6"></path>
+                            <path d="M1 20v-6h6"></path>
+                            <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
+                        </svg>
+                    </div>
+                    <h3>Run Optimization on Current Data</h3>
+                    <p>Re-assign tasks based on current database state (Preserves changes)</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <main class="view-section active">
+            <div class="main-content">
+                <!-- Left Side: Grid Visualization -->
+                <div class="visualization-panel">
+                    <div class="panel-header">
+                        <h3 class="panel-title">Warehouse Floor (Live)</h3>
+                        <div class="live-status">
+                            <span class="status-dot"></span> Live from DB
+                        </div>
+                    </div>
+                    <div class="grid-container" id="warehouseGrid">
+                        <!-- Grid will be generated by JavaScript -->
+                        <div class="loading">Loading Grid...</div>
+                    </div>
+                </div>
+
+                <!-- Right Side: Detailed Stats Panel -->
+                <div class="info-panel" id="detailPanel">
+                    <!-- Top: Active Assignments Details -->
+                    <div class="detail-section" id="assignmentsList">
+                        <h3 class="panel-title">Active Assignments</h3>
+                        <div class="empty-state">No active tasks assigned</div>
+                    </div>
+
+                    <!-- Bottom: Robot Status Listing -->
+                    <div class="detail-section">
+                        <h3 class="panel-title">Robots</h3>
+                        <div class="robots-list" id="robotsList">
+                            <!-- Populated by JS -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Only load the dashboard logic -->
+    <script src="app.js"></script>
+</body>
+
+</html>
